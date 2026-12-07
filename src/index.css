@@ -1,0 +1,2279 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border: 0 solid #e5e7eb;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  --ui-translate-x: 0;
+  --ui-translate-y: 0;
+  --ui-rotate: 0;
+  --ui-skew-x: 0;
+  --ui-skew-y: 0;
+  --ui-scale-x: 1;
+  --ui-scale-y: 1;
+  --ui-space-y-reverse: 0;
+  --ui-divide-y-reverse: 0;
+  --ui-shadow: 0 0 #0000;
+  --ui-shadow-colored: 0 0 #0000;
+  --ui-shadow-color: 0 0 #0000;
+  --ui-gradient-from-position: ;
+  --ui-gradient-via-position: ;
+  --ui-gradient-to-position: ;
+  --ui-ring-inset: ;
+  --ui-ring-offset-width: 0px;
+  --ui-ring-offset-color: #fff;
+  --ui-ring-color: rgb(59 130 246 / 0.5);
+  --ui-ring-offset-shadow: 0 0 #0000;
+  --ui-ring-shadow: 0 0 #0000;
+  --ui-blur: ;
+  --ui-brightness: ;
+  --ui-contrast: ;
+  --ui-grayscale: ;
+  --ui-hue-rotate: ;
+  --ui-invert: ;
+  --ui-saturate: ;
+  --ui-sepia: ;
+  --ui-drop-shadow: ;
+}
+
+html {
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #f7f9fc;
+  color: #13294b;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.card {
+  border: 1px solid #e3e8f0;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(19 41 75 / 0.05);
+}
+
+.btn,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn {
+  border: 0;
+  background: #13294b;
+  color: #fff;
+}
+
+.btn:hover {
+  background: #1d3c6b;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn-ghost {
+  border: 1px solid #e3e8f0;
+  background: #fff;
+  color: #13294b;
+}
+
+.btn-ghost:hover {
+  background: #f1f4f9;
+}
+
+.btn:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid rgb(19 41 75 / 0.4);
+  outline-offset: 2px;
+}
+
+.inp {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #e3e8f0;
+  border-radius: 1rem;
+  background: #fff;
+  color: #13294b;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.inp:focus {
+  border-color: #13294b;
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(19 41 75 / 0.2);
+}
+
+.lbl {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.app-sidebar {
+  position: fixed;
+  z-index: 30;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 18rem;
+  flex-direction: column;
+  overflow-y: auto;
+  border-right: 1px solid #e3e8f0;
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform 200ms ease;
+}
+
+.app-sidebar--open {
+  transform: translateX(0);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  color: #5b6b82;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-link:hover {
+  background: #f1f4f9;
+}
+
+.nav-link--active,
+.nav-link--active:hover {
+  background: #13294b;
+  color: #fff;
+}
+
+.claim-steps {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.claim-step {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #f1f4f9;
+  color: #5b6b82;
+  text-align: center;
+}
+
+.claim-step--current {
+  background: #13294b;
+  color: #fff;
+}
+
+.claim-step--complete {
+  color: #13294b;
+  font-weight: 600;
+}
+
+.stat-card {
+  display: block;
+  padding: 1.5rem;
+  text-decoration: none;
+  transition: box-shadow 150ms ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 6px -1px rgb(19 41 75 / 0.1), 0 2px 4px -2px rgb(19 41 75 / 0.1);
+}
+
+.stat-icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.stat-icon--gray {
+  background: #eef1f6;
+  color: #13294b;
+}
+
+.stat-icon--amber {
+  background: #fef3e2;
+  color: #c2410c;
+}
+
+.stat-icon--blue {
+  background: #e8f3fc;
+  color: #0369a1;
+}
+
+.stat-icon--purple {
+  background: #f1ebfd;
+  color: #7c3aed;
+}
+
+.stat-icon--green {
+  background: #e5f7ef;
+  color: #047857;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge--pending {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.status-badge--approved {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.status-badge--rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.status-badge--returned {
+  background: #eff6ff;
+  color: #13294b;
+}
+
+.status-badge--withdrawn,
+.status-badge--default {
+  background: #f1f4f9;
+  color: #5b6b82;
+}
+
+.student-tabs,
+.notification-filters,
+.report-type-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: #f1f4f9;
+}
+
+.student-tab,
+.notification-filter,
+.report-type-tab {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #5b6b82;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.student-tab--active,
+.report-type-tab--active {
+  background: #fff;
+  color: #13294b;
+  box-shadow: 0 1px 2px rgb(19 41 75 / 0.1);
+}
+
+.notification-filters {
+  margin-bottom: 1rem;
+}
+
+.notification-filter {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #e3e8f0;
+  background: #fff;
+  font-weight: 400;
+}
+
+.notification-filter--active {
+  border-color: #13294b;
+  background: #13294b;
+  color: #fff;
+}
+
+.notification-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.notification-card--read {
+  opacity: 0.7;
+}
+
+.notification-card__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.375rem;
+  margin-left: auto;
+}
+
+.notification-card__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f4f9;
+  color: #13294b;
+  cursor: pointer;
+}
+
+.notification-card__action:hover {
+  background: #e3e8f0;
+}
+
+.notification-card__action--delete:hover {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.notification-card__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.report-form {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.report-type-tabs {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-page > .style-PageHeader-1 {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .stat-card {
+    padding: 1.75rem;
+  }
+
+  .report-form {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(0);
+  }
+
+  .app-sidebar--slim {
+    width: 6rem;
+  }
+}
+
+
+
+
+.style-my-posts-21 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.style-AppShell-3 {
+  position: fixed;
+}
+
+.style-AppShell-23 {
+  position: absolute;
+}
+
+.style-AppShell-22 {
+  position: relative;
+}
+
+.style-AppShell-3 {
+  inset: 0px;
+}
+
+.style-AppShell-23 {
+  right: -0.25rem;
+}
+
+.style-AppShell-23 {
+  top: -0.25rem;
+}
+
+.style-AppShell-3 {
+  z-index: 20;
+}
+
+.style-AppShell-7 {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+.style-AuthLayout-4, .style-main-1, .style-admin-announcements-1, .style-admin-categories-1, .style-admin-claims-1, .style-admin-claims-26, .style-admin-index-1, .style-admin-posts-1, .style-admin-posts-27, .style-admin-students-1, .style-browse--postId-3, .style-browse-index-10, .style-claims--claimId-4, .style-claims-index-4, .style-dashboard-1, .style-help-1, .style-notifications-1, .style-profile-3, .style-report-1, .style-security-1, .style-settings-5 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.style-AppShell-14, .style-browse--postId-9, .style-browse--postId-11 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.style-RegisterPage-5 {
+  margin-top: -0.5rem;
+}
+
+.style-PageHeader-1, .style-admin-index-3 {
+  margin-bottom: 2.5rem;
+}
+
+.style-dashboard-4 {
+  margin-bottom: 3rem;
+}
+
+.style-AuthGate-4, .style-parts-2, .style-UserNotRegistered-3, .style-main-3, .style-admin-announcements-8, .style-admin-index-16, .style-claims--claimId-19, .style-claims--claimId-34, .style-claims-index-9, .style-profile-6 {
+  margin-bottom: 0.5rem;
+}
+
+.style-AuthLayout-13, .style-UserNotRegistered-4, .style-UserNotRegistered-5, .style-ClaimStepper-5, .style-PageHeader-2, .style-main-4, .style-admin-categories-6, .style-admin-claims-7, .style-admin-index-8, .style-admin-index-11, .style-admin-index-14, .style-admin-posts-5, .style-admin-students-7, .style-admin-students-8, .style-browse-index-5, .style-browse-index-6, .style-claims-index-7, .style-claims-index-10, .style-my-posts-4, .style-my-posts-9, .style-notifications-7, .style-report-7, .style-report-8, .style-report-9, .style-report-10, .style-settings-7 {
+  margin-bottom: 0.75rem;
+}
+
+.style-AuthGate-5, .style-RegisterPage-5, .style-ClaimStepper-2, .style-admin-announcements-2, .style-admin-categories-2, .style-admin-categories-5, .style-admin-claims-3, .style-admin-claims-4, .style-admin-index-2, .style-admin-index-12, .style-admin-posts-3, .style-admin-posts-4, .style-admin-students-4, .style-claims-index-5, .style-claims-index-6, .style-dashboard-5, .style-help-2, .style-my-posts-1, .style-notifications-2, .style-profile-4, .style-settings-6 {
+  margin-bottom: 1rem;
+}
+
+.style-AppShell-7, .style-admin-index-9, .style-admin-students-3 {
+  margin-bottom: 1.25rem;
+}
+
+.style-admin-announcements-3, .style-browse-index-1, .style-browse-index-2, .style-report-6 {
+  margin-bottom: 1.5rem;
+}
+
+.style-AuthLayout-10, .style-dashboard-2 {
+  margin-bottom: 2rem;
+}
+
+.style-AuthLayout-2, .style-ClaimStepper-6, .style-PostCard-10, .style-admin-posts-7, .style-admin-posts-10, .style-admin-posts-11, .style-admin-posts-12, .style-admin-students-18, .style-admin-students-21, .style-claims--claimId-9, .style-my-posts-13, .style-notifications-15 {
+  margin-top: 0.25rem;
+}
+
+.style-AuthLayout-15, .style-RegisterPage-4, .style-ResetPasswordPage-5, .style-StatCard-4, .style-admin-index-10, .style-admin-index-13, .style-admin-posts-9, .style-admin-posts-14, .style-admin-posts-23, .style-admin-posts-24, .style-admin-students-29, .style-claims--claimId-28, .style-help-6, .style-my-posts-7, .style-my-posts-8, .style-my-posts-12, .style-my-posts-16, .style-my-posts-17, .style-my-posts-18, .style-my-posts-19, .style-my-posts-22, .style-notifications-17, .style-profile-11, .style-report-6, .style-report-15 {
+  margin-top: 0.5rem;
+}
+
+.style-LoginPage-3, .style-PageHeader-4, .style-main-6, .style-admin-login-2, .style-admin-announcements-4, .style-admin-announcements-5, .style-admin-announcements-6, .style-admin-posts-13, .style-admin-posts-17, .style-browse--postId-5, .style-browse--postId-14, .style-claims--claimId-6, .style-claims--claimId-11, .style-claims--claimId-12, .style-claims--claimId-15, .style-claims--claimId-16, .style-claims--claimId-20, .style-claims--claimId-29, .style-claims--claimId-30, .style-claims--claimId-32, .style-my-posts-14, .style-notifications-10, .style-notifications-16, .style-profile-1, .style-security-3 {
+  margin-top: 0.75rem;
+}
+
+.style-AuthLayout-7, .style-parts-8, .style-parts-9, .style-ClaimStepper-7, .style-admin-announcements-7, .style-admin-claims-25, .style-admin-index-7, .style-admin-posts-26, .style-browse--postId-15, .style-browse--postId-16, .style-browse--postId-18, .style-browse-index-9, .style-claims--claimId-10, .style-claims--claimId-17, .style-claims--claimId-18, .style-claims--claimId-22, .style-claims--claimId-23, .style-claims--claimId-24, .style-claims--claimId-25, .style-claims--claimId-26, .style-claims--claimId-31, .style-claims--claimId-33, .style-report-3 {
+  margin-top: 1rem;
+}
+
+.style-AppShell-15, .style-parts-1, .style-StatCard-3, .style-report-4 {
+  margin-top: 1.25rem;
+}
+
+.style-LoginPage-2, .style-RegisterPage-2, .style-ResetPasswordPage-2, .style-ResetPasswordPage-4, .style-admin-login-1, .style-admin-claims-26, .style-admin-posts-27, .style-browse-index-10 {
+  margin-top: 1.5rem;
+}
+
+.style-LoginPage-5, .style-RegisterPage-8, .style-ResetPasswordPage-6, .style-admin-login-4, .style-report-16 {
+  margin-top: 1.75rem;
+}
+
+.style-AuthLayout-16 {
+  margin-top: 2rem;
+}
+
+.style-PostCard-8 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.style-admin-index-21, .style-settings-2 {
+  display: block;
+}
+
+.style-AppShell-7, .style-AppShell-17, .style-AppShell-19, .style-AppShell-24, .style-AuthLayout-3, .style-AuthLayout-9, .style-parts-2, .style-parts-4, .style-ClaimStepper-7, .style-PageHeader-1, .style-PageHeader-5, .style-PostCard-1, .style-PostCard-5, .style-StatCard-1, .style-admin-announcements-8, .style-admin-categories-2, .style-admin-categories-5, .style-admin-categories-10, .style-admin-claims-4, .style-admin-index-18, .style-admin-posts-14, .style-admin-posts-17, .style-admin-students-4, .style-admin-students-23, .style-admin-students-29, .style-browse--postId-6, .style-browse--postId-9, .style-browse-index-4, .style-claims--claimId-7, .style-claims--claimId-20, .style-claims--claimId-31, .style-claims-index-2, .style-dashboard-2, .style-dashboard-5, .style-my-posts-1, .style-my-posts-22, .style-notifications-2, .style-notifications-4, .style-notifications-10, .style-profile-6, .style-settings-1 {
+  display: flex;
+}
+
+.style-ClaimStepper-3, .style-my-posts-20, .style-notifications-16, .style-report-4 {
+  display: inline-flex;
+}
+
+.style-AppShell-8, .style-AppShell-22, .style-AppShell-23, .style-AppShell-25, .style-AuthGate-2, .style-AuthLayout-4, .style-UserNotRegistered-1, .style-admin-index-3, .style-admin-index-4, .style-admin-index-19, .style-admin-posts-4, .style-browse--postId-11, .style-browse-index-2, .style-dashboard-4, .style-my-posts-10, .style-my-posts-14, .style-notifications-12, .style-profile-8, .style-report-11 {
+  display: grid;
+}
+
+.style-AppShell-16, .style-AppShell-26, .style-AuthLayout-5, .style-profile-10 {
+  display: none;
+}
+
+.style-admin-index-19 {
+  height: 2.5rem;
+}
+
+.style-AppShell-8 {
+  height: 2.75rem;
+}
+
+.style-AppShell-22 {
+  height: 3rem;
+}
+
+.style-profile-7, .style-profile-8 {
+  height: 5rem;
+}
+
+.style-PostCard-2, .style-PostCard-3, .style-notifications-11, .style-notifications-12 {
+  height: 6rem;
+}
+
+.style-browse--postId-10 {
+  height: 10rem;
+}
+
+.style-AppShell-23, .style-settings-4 {
+  height: 1.25rem;
+}
+
+.style-AppShell-25 {
+  height: 2.25rem;
+}
+
+.style-AppShell-2, .style-AuthGate-2, .style-AuthLayout-3, .style-UserNotRegistered-1 {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.style-admin-index-19 {
+  width: 2.5rem;
+}
+
+.style-AppShell-8 {
+  width: 2.75rem;
+}
+
+.style-AppShell-22 {
+  width: 3rem;
+}
+
+.style-profile-7, .style-profile-8 {
+  width: 5rem;
+}
+
+.style-PostCard-2, .style-PostCard-3, .style-notifications-11, .style-notifications-12 {
+  width: 6rem;
+}
+
+.style-settings-4 {
+  width: 1.25rem;
+}
+
+.style-AppShell-25 {
+  width: 2.25rem;
+}
+
+.style-AppShell-8, .style-AppShell-25 {
+  object-fit: cover;
+}
+
+.style-AppShell-16, .style-AppShell-17, .style-AuthLayout-4, .style-LoginPage-5, .style-parts-6, .style-RegisterPage-8, .style-ResetPasswordPage-6, .style-admin-login-4, .style-admin-claims-9, .style-admin-students-10, .style-report-16 {
+  width: 100%;
+}
+
+.style-AppShell-9, .style-AppShell-18, .style-PostCard-4, .style-notifications-9, .style-notifications-13 {
+  min-width: 0px;
+}
+
+.style-AppShell-23 {
+  min-width: 1.25rem;
+}
+
+.style-PageHeader-4, .style-help-1, .style-report-6, .style-settings-5 {
+  max-width: 42rem;
+}
+
+.style-admin-announcements-1, .style-browse--postId-3, .style-claims--claimId-4, .style-claims-index-4, .style-notifications-1, .style-report-1, .style-security-1 {
+  max-width: 48rem;
+}
+
+.style-admin-claims-1, .style-admin-posts-1 {
+  max-width: 64rem;
+}
+
+.style-AuthLayout-4, .style-admin-index-1, .style-admin-students-1 {
+  max-width: 72rem;
+}
+
+.style-dashboard-1 {
+  max-width: 80rem;
+}
+
+.style-admin-students-21 {
+  max-width: 12rem;
+}
+
+.style-AuthGate-3, .style-AuthLayout-7, .style-UserNotRegistered-2 {
+  max-width: 24rem;
+}
+
+.style-main-1, .style-admin-categories-1, .style-profile-3 {
+  max-width: 36rem;
+}
+
+.style-admin-claims-5, .style-admin-students-6 {
+  max-width: 20rem;
+}
+
+.style-AppShell-12, .style-AppShell-18, .style-AppShell-21, .style-PostCard-4, .style-admin-index-20, .style-notifications-9, .style-notifications-13 {
+  flex: 1 1 0%;
+}
+
+.style-AppShell-1, .style-AppShell-8, .style-parts-5, .style-PostCard-2, .style-PostCard-3, .style-notifications-11, .style-notifications-12 {
+  flex-shrink: 0;
+}
+
+.style-help-5, .style-my-posts-20, .style-profile-9, .style-settings-1 {
+  cursor: pointer;
+}
+
+.style-claims--claimId-13 {
+  list-style-type: disc;
+}
+
+.style-AuthLayout-5, .style-AuthLayout-9 {
+  flex-direction: column;
+}
+
+.style-PageHeader-1, .style-PageHeader-5, .style-PostCard-5, .style-admin-claims-4, .style-admin-posts-17, .style-admin-students-4, .style-browse--postId-6, .style-claims--claimId-7, .style-claims--claimId-20, .style-claims-index-2, .style-dashboard-2, .style-notifications-2, .style-notifications-10 {
+  flex-wrap: wrap;
+}
+
+.style-AppShell-8, .style-AppShell-22, .style-AppShell-23, .style-AppShell-25, .style-AuthGate-2, .style-UserNotRegistered-1, .style-admin-index-19, .style-notifications-12, .style-profile-8 {
+  place-items: center;
+}
+
+.style-StatCard-1 {
+  align-items: flex-start;
+}
+
+.style-PageHeader-1 {
+  align-items: flex-end;
+}
+
+.style-AppShell-7, .style-AppShell-16, .style-AppShell-17, .style-AppShell-19, .style-AppShell-24, .style-AuthLayout-3, .style-parts-2, .style-parts-4, .style-PostCard-5, .style-admin-announcements-8, .style-admin-categories-2, .style-admin-categories-10, .style-admin-index-18, .style-admin-students-4, .style-browse--postId-6, .style-browse-index-4, .style-claims--claimId-7, .style-claims--claimId-31, .style-claims-index-2, .style-dashboard-2, .style-dashboard-5, .style-my-posts-1, .style-notifications-2, .style-profile-6, .style-settings-1 {
+  align-items: center;
+}
+
+.style-AuthLayout-9 {
+  justify-content: center;
+}
+
+.style-AuthLayout-5, .style-parts-2, .style-PageHeader-1, .style-StatCard-1, .style-admin-announcements-8, .style-admin-categories-2, .style-admin-categories-10, .style-claims-index-2, .style-dashboard-2, .style-dashboard-5, .style-my-posts-1, .style-notifications-2, .style-settings-1 {
+  justify-content: space-between;
+}
+
+.style-AppShell-24, .style-ClaimStepper-7, .style-PostCard-5, .style-admin-categories-5, .style-admin-posts-14, .style-admin-posts-17, .style-admin-students-23, .style-admin-students-29, .style-browse--postId-6, .style-browse--postId-9, .style-browse--postId-11, .style-browse-index-4, .style-claims--claimId-7, .style-claims--claimId-20, .style-claims--claimId-31, .style-claims-index-2, .style-my-posts-22, .style-notifications-4 {
+  gap: 0.5rem;
+}
+
+.style-AppShell-7, .style-AppShell-16, .style-AppShell-17, .style-parts-4, .style-PageHeader-5, .style-admin-announcements-8, .style-admin-categories-2, .style-admin-claims-4, .style-admin-index-18, .style-admin-posts-4, .style-admin-students-4, .style-my-posts-1, .style-my-posts-10, .style-my-posts-14, .style-notifications-2, .style-notifications-10 {
+  gap: 0.75rem;
+}
+
+.style-AppShell-19, .style-PostCard-1, .style-StatCard-1, .style-browse-index-2, .style-dashboard-2, .style-profile-6, .style-settings-1 {
+  gap: 1rem;
+}
+
+.style-admin-index-3, .style-admin-index-4, .style-dashboard-4, .style-report-11 {
+  gap: 1.25rem;
+}
+
+.style-PageHeader-1 {
+  gap: 1.5rem;
+}
+
+.style-claims--claimId-35 > :not([hidden]) ~ :not([hidden]) {
+  --ui-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--ui-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--ui-space-y-reverse));
+}
+
+.style-AppShell-12 > :not([hidden]) ~ :not([hidden]), .style-AppShell-15 > :not([hidden]) ~ :not([hidden]), .style-AuthLayout-16 > :not([hidden]) ~ :not([hidden]), .style-PostCard-4 > :not([hidden]) ~ :not([hidden]) {
+  --ui-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--ui-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--ui-space-y-reverse));
+}
+
+.style-admin-posts-6 > :not([hidden]) ~ :not([hidden]), .style-help-3 > :not([hidden]) ~ :not([hidden]), .style-my-posts-6 > :not([hidden]) ~ :not([hidden]) {
+  --ui-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--ui-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--ui-space-y-reverse));
+}
+
+.style-browse-index-7 > :not([hidden]) ~ :not([hidden]), .style-dashboard-8 > :not([hidden]) ~ :not([hidden]) {
+  --ui-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--ui-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--ui-space-y-reverse));
+}
+
+.style-browse-index-7, .style-dashboard-8 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.style-browse-index-7 > :not([hidden]) ~ :not([hidden]), .style-dashboard-8 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.style-browse-index-8, .style-browse-index-9, .style-dashboard-9 {
+  grid-column: 1 / -1;
+}
+
+.style-admin-announcements-11 > :not([hidden]) ~ :not([hidden]), .style-admin-categories-7 > :not([hidden]) ~ :not([hidden]), .style-admin-index-17 > :not([hidden]) ~ :not([hidden]), .style-claims-index-1 > :not([hidden]) ~ :not([hidden]), .style-settings-8 > :not([hidden]) ~ :not([hidden]) {
+  --ui-divide-y-reverse: 0;
+  border-top-width: calc(1px * calc(1 - var(--ui-divide-y-reverse)));
+  border-bottom-width: calc(1px * var(--ui-divide-y-reverse));
+}
+
+.style-admin-announcements-11 > :not([hidden]) ~ :not([hidden]), .style-admin-categories-7 > :not([hidden]) ~ :not([hidden]), .style-admin-index-17 > :not([hidden]) ~ :not([hidden]), .style-claims-index-1 > :not([hidden]) ~ :not([hidden]), .style-settings-8 > :not([hidden]) ~ :not([hidden]) {
+  --ui-divide-opacity: 1;
+  border-color: rgb(227 232 240 / var(--ui-divide-opacity, 1));
+}
+
+.style-AuthLayout-4 {
+  overflow: hidden;
+}
+
+.style-main-5, .style-admin-claims-8, .style-admin-students-9, .style-browse--postId-9 {
+  overflow-x: auto;
+}
+
+.style-AppShell-10, .style-PostCard-6 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.style-AppShell-7, .style-parts-4, .style-parts-8, .style-parts-9, .style-RegisterPage-2, .style-ResetPasswordPage-2, .style-UserNotRegistered-5, .style-admin-index-2, .style-admin-students-7, .style-admin-students-8, .style-dashboard-2 {
+  border-radius: 1rem;
+}
+
+.style-AuthLayout-4 {
+  border-radius: 2rem;
+}
+
+.style-AppShell-8, .style-AppShell-22, .style-AppShell-23, .style-AppShell-24, .style-AppShell-25, .style-admin-index-19, .style-profile-7, .style-profile-8 {
+  border-radius: 9999px;
+}
+
+.style-notifications-11, .style-notifications-12 {
+  border-radius: 0.5rem;
+}
+
+.style-AppShell-16, .style-AppShell-17, .style-ClaimStepper-2, .style-ClaimStepper-5, .style-ClaimStepper-8, .style-PostCard-2, .style-PostCard-3, .style-main-5, .style-admin-categories-6, .style-admin-claims-7, .style-admin-posts-5, .style-admin-posts-9, .style-admin-posts-16, .style-admin-posts-22, .style-browse--postId-10, .style-browse--postId-14, .style-browse--postId-18, .style-browse-index-5, .style-browse-index-6, .style-claims--claimId-15, .style-claims--claimId-16, .style-claims--claimId-17, .style-claims--claimId-22, .style-claims--claimId-23, .style-claims--claimId-24, .style-claims--claimId-25, .style-claims-index-7, .style-my-posts-4, .style-my-posts-7, .style-my-posts-8, .style-my-posts-12, .style-my-posts-16, .style-my-posts-17, .style-my-posts-18, .style-my-posts-24, .style-notifications-7, .style-notifications-10, .style-report-3, .style-report-7, .style-report-8, .style-report-9, .style-report-10, .style-security-3, .style-settings-7 {
+  border-radius: 0.75rem;
+}
+
+.style-AppShell-7, .style-AppShell-22, .style-AppShell-24, .style-parts-4, .style-ClaimStepper-8, .style-admin-posts-16, .style-admin-posts-22, .style-my-posts-24 {
+  border-width: 1px;
+}
+
+.style-AppShell-19, .style-claims--claimId-29 {
+  border-bottom-width: 1px;
+}
+
+.style-AppShell-15, .style-admin-claims-16, .style-admin-students-13 {
+  border-top-width: 1px;
+}
+
+.style-AppShell-7, .style-AppShell-14, .style-AppShell-15, .style-AppShell-19, .style-AppShell-22, .style-AppShell-24, .style-parts-4, .style-ClaimStepper-8, .style-admin-claims-16, .style-admin-posts-16, .style-admin-posts-22, .style-admin-students-13, .style-claims--claimId-29, .style-my-posts-24 {
+  --ui-border-opacity: 1;
+  border-color: rgb(227 232 240 / var(--ui-border-opacity, 1));
+}
+
+.style-admin-posts-15, .style-admin-students-30, .style-claims--claimId-21 {
+  --ui-bg-opacity: 1 !important;
+  background-color: rgb(185 28 28 / var(--ui-bg-opacity, 1)) !important;
+}
+
+.style-AuthLayout-3 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(247 249 252 / var(--ui-bg-opacity, 1));
+}
+
+.style-ClaimStepper-2, .style-claims--claimId-17, .style-claims--claimId-24, .style-my-posts-7, .style-report-3, .style-report-7 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(255 251 235 / var(--ui-bg-opacity, 1));
+}
+
+.style-AppShell-3 {
+  background-color: rgb(0 0 0 / 0.4);
+}
+
+.style-RegisterPage-2, .style-ResetPasswordPage-2, .style-admin-students-8, .style-claims--claimId-23, .style-claims--claimId-25, .style-dashboard-2, .style-my-posts-17, .style-my-posts-18, .style-report-8 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(236 253 245 / var(--ui-bg-opacity, 1));
+}
+
+.style-AppShell-7, .style-parts-9, .style-PostCard-3, .style-main-5, .style-admin-index-19, .style-admin-posts-9, .style-admin-students-27, .style-browse--postId-18, .style-claims--claimId-15, .style-claims--claimId-22, .style-my-posts-8, .style-my-posts-12, .style-my-posts-16, .style-notifications-10, .style-profile-2, .style-security-3 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(241 244 249 / var(--ui-bg-opacity, 1));
+}
+
+.style-AppShell-8, .style-AppShell-25, .style-profile-8 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(19 41 75 / var(--ui-bg-opacity, 1));
+}
+
+.style-parts-8, .style-UserNotRegistered-5, .style-ClaimStepper-5, .style-admin-categories-6, .style-admin-claims-7, .style-admin-index-2, .style-admin-posts-5, .style-admin-students-7, .style-browse--postId-14, .style-browse-index-5, .style-browse-index-6, .style-claims--claimId-16, .style-claims-index-7, .style-my-posts-4, .style-notifications-7, .style-report-9, .style-report-10, .style-settings-7 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(254 242 242 / var(--ui-bg-opacity, 1));
+}
+
+.style-AppShell-23 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(2 132 199 / var(--ui-bg-opacity, 1));
+}
+
+.style-parts-6 {
+  background-color: transparent;
+}
+
+.style-AppShell-19, .style-AuthLayout-4, .style-parts-4, .style-notifications-12 {
+  --ui-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--ui-bg-opacity, 1));
+}
+
+.style-AuthLayout-5 {
+  background-image: linear-gradient(to bottom right, var(--ui-gradient-stops));
+}
+
+.style-AuthLayout-5 {
+  --ui-gradient-from: #17396a var(--ui-gradient-from-position);
+  --ui-gradient-to: rgb(23 57 106 / 0) var(--ui-gradient-to-position);
+  --ui-gradient-stops: var(--ui-gradient-from), var(--ui-gradient-to);
+}
+
+.style-AuthLayout-5 {
+  --ui-gradient-to: rgb(19 41 75 / 0)  var(--ui-gradient-to-position);
+  --ui-gradient-stops: var(--ui-gradient-from), #13294b var(--ui-gradient-via-position), var(--ui-gradient-to);
+}
+
+.style-AuthLayout-5 {
+  --ui-gradient-to: #12264a var(--ui-gradient-to-position);
+}
+
+.style-PostCard-2, .style-browse--postId-10, .style-notifications-11, .style-profile-7 {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.style-AuthLayout-5 {
+  padding: 2.5rem;
+}
+
+.style-AuthLayout-3, .style-parts-8, .style-parts-9, .style-UserNotRegistered-5, .style-ClaimStepper-5, .style-main-5, .style-admin-announcements-12, .style-admin-categories-6, .style-admin-categories-10, .style-admin-claims-7, .style-admin-claims-11, .style-admin-claims-12, .style-admin-claims-13, .style-admin-claims-14, .style-admin-claims-15, .style-admin-claims-17, .style-admin-claims-18, .style-admin-claims-19, .style-admin-claims-20, .style-admin-claims-21, .style-admin-index-2, .style-admin-posts-5, .style-admin-posts-9, .style-admin-students-7, .style-admin-students-8, .style-admin-students-12, .style-admin-students-14, .style-admin-students-15, .style-admin-students-16, .style-admin-students-17, .style-admin-students-19, .style-admin-students-20, .style-admin-students-22, .style-admin-students-28, .style-browse--postId-14, .style-browse--postId-18, .style-browse-index-5, .style-browse-index-6, .style-claims--claimId-15, .style-claims--claimId-16, .style-claims--claimId-17, .style-claims--claimId-22, .style-claims--claimId-23, .style-claims--claimId-24, .style-claims--claimId-25, .style-claims-index-2, .style-claims-index-7, .style-my-posts-4, .style-my-posts-7, .style-my-posts-8, .style-my-posts-12, .style-my-posts-16, .style-my-posts-17, .style-my-posts-18, .style-notifications-7, .style-notifications-10, .style-report-7, .style-report-8, .style-report-9, .style-report-10, .style-settings-7 {
+  padding: 0.75rem;
+}
+
+.style-AppShell-7, .style-AuthGate-2, .style-RegisterPage-2, .style-ResetPasswordPage-2, .style-UserNotRegistered-1, .style-ClaimStepper-2, .style-PostCard-1, .style-admin-announcements-3, .style-admin-announcements-15, .style-admin-announcements-16, .style-admin-categories-8, .style-admin-categories-9, .style-admin-posts-4, .style-help-4, .style-report-3, .style-security-3 {
+  padding: 1rem;
+}
+
+.style-AppShell-15, .style-ClaimStepper-1, .style-ClaimStepper-4, .style-browse--postId-5, .style-browse-index-2, .style-claims--claimId-6, .style-claims--claimId-18, .style-claims--claimId-26, .style-claims--claimId-33, .style-dashboard-2, .style-profile-5 {
+  padding: 1.25rem;
+}
+
+.style-AppShell-4, .style-AuthGate-3, .style-AuthLayout-9, .style-UserNotRegistered-2, .style-EmptyState-1, .style-main-1, .style-main-2, .style-admin-claims-23, .style-admin-claims-24, .style-admin-index-5, .style-admin-index-15, .style-admin-posts-25, .style-browse--postId-1, .style-claims--claimId-1, .style-claims--claimId-3, .style-my-posts-25, .style-report-1 {
+  padding: 1.5rem;
+}
+
+.style-AuthGate-1, .style-admin-students-32, .style-admin-students-33, .style-browse-index-8, .style-dashboard-9 {
+  padding: 2rem;
+}
+
+.style-my-posts-23 {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.style-admin-students-24, .style-admin-students-25, .style-admin-students-26 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.style-admin-posts-15, .style-admin-posts-18, .style-admin-posts-19, .style-admin-posts-20, .style-admin-posts-21, .style-admin-students-24, .style-admin-students-25, .style-admin-students-26, .style-admin-students-30, .style-admin-students-31, .style-my-posts-23, .style-notifications-6 {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+.style-admin-announcements-10, .style-admin-categories-4, .style-admin-claims-6, .style-admin-students-5, .style-claims-index-6, .style-my-posts-3, .style-my-posts-20, .style-notifications-5, .style-notifications-16, .style-profile-9 {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.style-LoginPage-5, .style-RegisterPage-8, .style-ResetPasswordPage-6, .style-admin-login-4 {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+.style-AppShell-23 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.style-admin-posts-16, .style-admin-posts-22, .style-my-posts-24 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.style-AppShell-12, .style-AppShell-13, .style-AppShell-16, .style-AppShell-17, .style-parts-4, .style-ClaimStepper-8 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.style-AppShell-19, .style-AppShell-27, .style-settings-8 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.style-AppShell-24 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.style-admin-posts-16, .style-admin-posts-22, .style-my-posts-24 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.style-ClaimStepper-8 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.style-AppShell-16, .style-AppShell-17 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.style-admin-index-18, .style-settings-1 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.style-parts-6 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+.style-AppShell-19 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.style-AppShell-27 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.style-AppShell-13 {
+  padding-bottom: 0.5rem;
+}
+
+.style-claims--claimId-29 {
+  padding-bottom: 1rem;
+}
+
+.style-AppShell-24 {
+  padding-left: 0.25rem;
+}
+
+.style-claims--claimId-13 {
+  padding-left: 1.25rem;
+}
+
+.style-AppShell-24 {
+  padding-right: 1rem;
+}
+
+.style-AppShell-13 {
+  padding-top: 1.75rem;
+}
+
+.style-admin-claims-9, .style-admin-students-10 {
+  text-align: left;
+}
+
+.style-AuthGate-3, .style-AuthLayout-16, .style-UserNotRegistered-2, .style-EmptyState-1, .style-admin-announcements-15, .style-admin-announcements-16, .style-admin-categories-8, .style-admin-categories-9, .style-admin-claims-23, .style-admin-claims-24, .style-admin-claims-25, .style-admin-posts-25, .style-admin-posts-26, .style-admin-students-32, .style-admin-students-33, .style-browse--postId-1, .style-browse-index-8, .style-browse-index-9, .style-claims--claimId-1, .style-claims--claimId-3, .style-dashboard-9, .style-my-posts-25, .style-notifications-12 {
+  text-align: center;
+}
+
+.style-LoginPage-3, .style-admin-login-2 {
+  text-align: right;
+}
+
+.style-AppShell-5, .style-AuthLayout-1, .style-AuthLayout-6, .style-AuthLayout-11 {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+.style-admin-announcements-2, .style-admin-categories-3, .style-admin-claims-2, .style-admin-posts-2, .style-browse--postId-7, .style-claims-index-5, .style-help-2, .style-my-posts-2, .style-notifications-3, .style-profile-4, .style-profile-8, .style-report-2, .style-report-5, .style-security-2, .style-settings-6 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.style-AuthLayout-1, .style-PageHeader-3, .style-admin-students-2, .style-browse-index-1 {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.style-AuthLayout-6, .style-AuthLayout-14, .style-StatCard-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.style-AuthLayout-12 {
+  font-size: 10px;
+}
+
+.style-AppShell-6, .style-AppShell-23 {
+  font-size: 11px;
+}
+
+.style-admin-index-6, .style-admin-index-16 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.style-AppShell-8, .style-LoginPage-3, .style-parts-8, .style-parts-9, .style-RegisterPage-5, .style-UserNotRegistered-5, .style-ClaimStepper-5, .style-PostCard-8, .style-PostCard-10, .style-StatCard-4, .style-main-5, .style-main-6, .style-admin-login-2, .style-admin-announcements-5, .style-admin-announcements-6, .style-admin-announcements-10, .style-admin-announcements-13, .style-admin-categories-4, .style-admin-categories-6, .style-admin-categories-11, .style-admin-claims-6, .style-admin-claims-7, .style-admin-claims-9, .style-admin-index-2, .style-admin-index-7, .style-admin-index-8, .style-admin-index-10, .style-admin-index-11, .style-admin-index-13, .style-admin-index-14, .style-admin-index-22, .style-admin-posts-5, .style-admin-posts-9, .style-admin-posts-15, .style-admin-posts-16, .style-admin-posts-18, .style-admin-posts-19, .style-admin-posts-20, .style-admin-posts-21, .style-admin-posts-22, .style-admin-students-5, .style-admin-students-7, .style-admin-students-8, .style-admin-students-10, .style-admin-students-24, .style-admin-students-25, .style-admin-students-26, .style-admin-students-30, .style-admin-students-31, .style-browse--postId-4, .style-browse--postId-11, .style-browse--postId-14, .style-browse--postId-16, .style-browse--postId-18, .style-browse-index-4, .style-browse-index-5, .style-browse-index-6, .style-claims--claimId-5, .style-claims--claimId-9, .style-claims--claimId-13, .style-claims--claimId-15, .style-claims--claimId-16, .style-claims--claimId-17, .style-claims--claimId-22, .style-claims--claimId-23, .style-claims--claimId-24, .style-claims--claimId-25, .style-claims--claimId-28, .style-claims--claimId-31, .style-claims--claimId-35, .style-claims-index-6, .style-claims-index-7, .style-claims-index-10, .style-dashboard-7, .style-my-posts-3, .style-my-posts-4, .style-my-posts-7, .style-my-posts-8, .style-my-posts-12, .style-my-posts-16, .style-my-posts-17, .style-my-posts-18, .style-my-posts-20, .style-my-posts-23, .style-my-posts-24, .style-notifications-5, .style-notifications-6, .style-notifications-7, .style-notifications-15, .style-notifications-16, .style-notifications-18, .style-profile-9, .style-profile-11, .style-report-7, .style-report-8, .style-report-9, .style-report-10, .style-settings-3, .style-settings-7 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.style-AuthGate-4, .style-AuthLayout-11, .style-UserNotRegistered-3, .style-main-3, .style-claims--claimId-8, .style-dashboard-6 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.style-AppShell-11, .style-AppShell-13, .style-AppShell-25, .style-AuthLayout-2, .style-AuthLayout-8, .style-AuthLayout-13, .style-ClaimStepper-6, .style-PageHeader-2, .style-PostCard-7, .style-PostCard-9, .style-StatCard-2, .style-admin-announcements-14, .style-admin-posts-7, .style-admin-posts-23, .style-admin-posts-24, .style-admin-students-18, .style-admin-students-21, .style-browse--postId-8, .style-claims-index-3, .style-notifications-12, .style-notifications-17, .style-report-15 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.style-AppShell-5, .style-AppShell-8, .style-AppShell-23, .style-AppShell-25, .style-AuthGate-4, .style-LoginPage-1, .style-RegisterPage-1, .style-RegisterPage-3, .style-RegisterPage-6, .style-RegisterPage-7, .style-ResetPasswordPage-1, .style-ResetPasswordPage-3, .style-UserNotRegistered-3, .style-PostCard-6, .style-main-3, .style-admin-announcements-2, .style-admin-announcements-9, .style-admin-categories-3, .style-admin-claims-2, .style-admin-index-6, .style-admin-index-16, .style-admin-posts-2, .style-browse--postId-7, .style-browse-index-1, .style-claims--claimId-8, .style-claims--claimId-10, .style-claims--claimId-11, .style-claims--claimId-12, .style-claims--claimId-19, .style-claims--claimId-27, .style-claims--claimId-34, .style-claims-index-5, .style-claims-index-9, .style-dashboard-6, .style-help-2, .style-my-posts-2, .style-notifications-3, .style-notifications-14, .style-profile-4, .style-profile-8, .style-report-2, .style-report-5, .style-security-2, .style-settings-6 {
+  font-weight: 700;
+}
+
+.style-AuthLayout-6, .style-StatCard-3 {
+  font-weight: 800;
+}
+
+.style-AppShell-6, .style-AppShell-10, .style-AppShell-11, .style-AppShell-13, .style-AppShell-16, .style-AppShell-17, .style-AppShell-21, .style-AppShell-26, .style-AuthLayout-2, .style-AuthLayout-8, .style-AuthLayout-12, .style-AuthLayout-13, .style-LoginPage-4, .style-parts-3, .style-PageHeader-2, .style-PostCard-7, .style-StatCard-2, .style-admin-login-3, .style-admin-index-7, .style-admin-index-10, .style-admin-index-13, .style-admin-students-14, .style-browse--postId-8, .style-browse--postId-13, .style-dashboard-3, .style-dashboard-7, .style-help-5 {
+  font-weight: 600;
+}
+
+.style-AppShell-6, .style-AppShell-11, .style-AppShell-13, .style-AuthLayout-2, .style-AuthLayout-8, .style-AuthLayout-12, .style-AuthLayout-13, .style-PageHeader-2, .style-PostCard-7, .style-StatCard-2, .style-browse--postId-8 {
+  text-transform: uppercase;
+}
+
+.style-PostCard-9 {
+  line-height: 1.25rem;
+}
+
+.style-PostCard-8, .style-report-6 {
+  line-height: 1.5rem;
+}
+
+.style-PageHeader-4 {
+  line-height: 1.75rem;
+}
+
+.style-AuthLayout-1, .style-AuthLayout-11 {
+  line-height: 1;
+}
+
+.style-AppShell-5, .style-AuthLayout-6, .style-PageHeader-3 {
+  line-height: 1.25;
+}
+
+.style-AppShell-11, .style-StatCard-2 {
+  letter-spacing: 0.14em;
+}
+
+.style-AuthLayout-2, .style-AuthLayout-13 {
+  letter-spacing: 0.25em;
+}
+
+.style-AppShell-6, .style-AppShell-13, .style-AuthLayout-8, .style-AuthLayout-12, .style-PageHeader-2 {
+  letter-spacing: 0.2em;
+}
+
+.style-ClaimStepper-2, .style-claims--claimId-17, .style-claims--claimId-24, .style-my-posts-7, .style-report-3, .style-report-7 {
+  --ui-text-opacity: 1;
+  color: rgb(146 64 14 / var(--ui-text-opacity, 1));
+}
+
+.style-admin-posts-23, .style-admin-posts-24 {
+  --ui-text-opacity: 1;
+  color: rgb(4 120 87 / var(--ui-text-opacity, 1));
+}
+
+.style-RegisterPage-2, .style-ResetPasswordPage-2, .style-admin-students-8, .style-claims--claimId-23, .style-claims--claimId-25, .style-dashboard-2, .style-my-posts-17, .style-my-posts-18, .style-report-8 {
+  --ui-text-opacity: 1;
+  color: rgb(6 95 70 / var(--ui-text-opacity, 1));
+}
+
+.style-LoginPage-1, .style-LoginPage-4, .style-parts-6, .style-RegisterPage-1, .style-RegisterPage-3, .style-RegisterPage-6, .style-RegisterPage-7, .style-ResetPasswordPage-1, .style-ResetPasswordPage-3, .style-admin-login-3 {
+  --ui-text-opacity: 1;
+  color: rgb(19 41 75 / var(--ui-text-opacity, 1));
+}
+
+.style-parts-8, .style-UserNotRegistered-5, .style-ClaimStepper-5, .style-PostCard-10, .style-admin-announcements-5, .style-admin-categories-6, .style-admin-categories-11, .style-admin-claims-7, .style-admin-index-2, .style-admin-posts-5, .style-admin-students-7, .style-admin-students-18, .style-browse--postId-14, .style-browse-index-5, .style-browse-index-6, .style-claims--claimId-16, .style-claims-index-7, .style-my-posts-4, .style-notifications-7, .style-profile-11, .style-report-9, .style-report-10, .style-settings-7 {
+  --ui-text-opacity: 1;
+  color: rgb(185 28 28 / var(--ui-text-opacity, 1));
+}
+
+.style-AppShell-6, .style-AppShell-11, .style-AppShell-13, .style-AppShell-16, .style-AppShell-17, .style-AuthGate-1, .style-AuthGate-5, .style-AuthLayout-12, .style-AuthLayout-13, .style-AuthLayout-15, .style-AuthLayout-16, .style-parts-5, .style-parts-7, .style-RegisterPage-5, .style-ResetPasswordPage-4, .style-UserNotRegistered-4, .style-ClaimStepper-6, .style-EmptyState-1, .style-PageHeader-2, .style-PageHeader-4, .style-PostCard-7, .style-PostCard-8, .style-PostCard-9, .style-StatCard-2, .style-StatCard-4, .style-main-4, .style-main-6, .style-admin-announcements-13, .style-admin-announcements-14, .style-admin-announcements-15, .style-admin-announcements-16, .style-admin-categories-8, .style-admin-categories-9, .style-admin-claims-3, .style-admin-claims-10, .style-admin-claims-23, .style-admin-claims-24, .style-admin-claims-25, .style-admin-index-8, .style-admin-index-11, .style-admin-index-14, .style-admin-index-22, .style-admin-index-23, .style-admin-posts-3, .style-admin-posts-7, .style-admin-posts-25, .style-admin-posts-26, .style-admin-students-3, .style-admin-students-11, .style-admin-students-21, .style-admin-students-32, .style-admin-students-33, .style-browse--postId-1, .style-browse--postId-2, .style-browse--postId-8, .style-browse--postId-12, .style-browse--postId-16, .style-browse--postId-18, .style-browse-index-8, .style-browse-index-9, .style-claims--claimId-1, .style-claims--claimId-2, .style-claims--claimId-3, .style-claims--claimId-9, .style-claims--claimId-22, .style-claims--claimId-28, .style-claims-index-3, .style-claims-index-8, .style-claims-index-10, .style-dashboard-9, .style-help-6, .style-my-posts-5, .style-my-posts-13, .style-my-posts-25, .style-notifications-8, .style-notifications-12, .style-notifications-15, .style-notifications-17, .style-report-6, .style-report-15, .style-security-3, .style-settings-3 {
+  --ui-text-opacity: 1;
+  color: rgb(91 107 130 / var(--ui-text-opacity, 1));
+}
+
+.style-AppShell-8, .style-AppShell-23, .style-AppShell-25, .style-AuthLayout-1, .style-AuthLayout-6, .style-profile-8 {
+  --ui-text-opacity: 1;
+  color: rgb(255 255 255 / var(--ui-text-opacity, 1));
+}
+
+.style-AuthLayout-8 {
+  color: rgb(255 255 255 / 0.5);
+}
+
+.style-AuthLayout-2 {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.style-AuthLayout-7 {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.style-LoginPage-4, .style-RegisterPage-6, .style-RegisterPage-7, .style-admin-login-3, .style-admin-categories-11, .style-admin-claims-22, .style-admin-posts-8, .style-browse--postId-4, .style-browse--postId-17, .style-claims--claimId-5, .style-claims--claimId-14, .style-dashboard-3, .style-dashboard-7, .style-notifications-18 {
+  text-decoration-line: underline;
+}
+
+.style-AuthLayout-4 {
+  --ui-shadow: 0 20px 60px rgba(19,41,75,0.12);
+  --ui-shadow-colored: 0 20px 60px var(--ui-shadow-color);
+  box-shadow: var(--ui-ring-offset-shadow, 0 0 #0000), var(--ui-ring-shadow, 0 0 #0000), var(--ui-shadow);
+}
+
+.style-parts-6::-moz-placeholder {
+  --ui-text-opacity: 1;
+  color: rgb(148 163 184 / var(--ui-text-opacity, 1));
+}
+
+.style-parts-6::placeholder {
+  --ui-text-opacity: 1;
+  color: rgb(148 163 184 / var(--ui-text-opacity, 1));
+}
+
+.style-parts-4:focus-within {
+  --ui-border-opacity: 1;
+  border-color: rgb(19 41 75 / var(--ui-border-opacity, 1));
+}
+
+.style-parts-4:focus-within {
+  --ui-ring-offset-shadow: var(--ui-ring-inset) 0 0 0 var(--ui-ring-offset-width) var(--ui-ring-offset-color);
+  --ui-ring-shadow: var(--ui-ring-inset) 0 0 0 calc(2px + var(--ui-ring-offset-width)) var(--ui-ring-color);
+  box-shadow: var(--ui-ring-offset-shadow), var(--ui-ring-shadow), var(--ui-shadow, 0 0 #0000);
+}
+
+.style-parts-4:focus-within {
+  --ui-ring-color: rgb(19 41 75 / 0.2);
+}
+
+.style-AppShell-16:hover, .style-AppShell-17:hover, .style-claims-index-2:hover {
+  --ui-bg-opacity: 1;
+  background-color: rgb(241 244 249 / var(--ui-bg-opacity, 1));
+}
+
+.style-PostCard-6:hover {
+  text-decoration-line: underline;
+}
+
+.style-admin-index-18:hover {
+  opacity: 0.8;
+}
+
+.style-parts-6:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .style-my-posts-11, .style-my-posts-15, .style-report-12, .style-report-13, .style-report-14 {
+    grid-column: span 2 / span 2;
+  }
+
+  .style-PageHeader-1 {
+    margin-bottom: 3rem;
+  }
+
+  .style-AppShell-26 {
+    display: block;
+  }
+
+  .style-admin-index-3, .style-browse--postId-11, .style-browse-index-2, .style-dashboard-4, .style-my-posts-10, .style-my-posts-14, .style-report-11 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .style-admin-posts-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .style-AuthLayout-9 {
+    padding: 3rem;
+  }
+
+  .style-PostCard-1 {
+    padding: 1.25rem;
+  }
+
+  .style-AuthLayout-3, .style-browse-index-2 {
+    padding: 1.5rem;
+  }
+
+  .style-report-1 {
+    padding: 2rem;
+  }
+
+  .style-AppShell-19, .style-AppShell-27 {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .style-AppShell-27 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .style-PageHeader-3, .style-browse-index-1 {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+
+  .style-browse-index-3 {
+    grid-column: span 2 / span 2;
+  }
+
+  .style-AppShell-2, .style-AppShell-16, .style-AuthLayout-5 {
+    display: flex;
+  }
+
+  .style-AppShell-3, .style-AppShell-20, .style-AuthLayout-10 {
+    display: none;
+  }
+
+  .style-AuthLayout-4 {
+    min-height: 44rem;
+  }
+
+  .style-browse-index-2 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .style-admin-index-4 {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .style-AuthLayout-4 {
+    grid-template-columns: 1fr 1.05fr;
+  }
+
+  .style-AuthLayout-4 {
+    border-radius: 2.5rem;
+  }
+
+  .style-AuthLayout-9 {
+    padding: 3.5rem;
+  }
+
+  .style-AppShell-19, .style-AppShell-27 {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
+  .style-AppShell-27 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .style-admin-index-3, .style-dashboard-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.claim-modal {
+  width: min(32rem, calc(100vw - 2rem));
+  max-width: none;
+  padding: 1.5rem;
+}
+
+.claim-modal::backdrop {
+  background: rgb(19 41 75 / 0.4);
+}
+
+.claim-modal__header,
+.claim-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.claim-modal__header h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.claim-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #13294b;
+}
+
+.claim-modal__close:hover {
+  background: #f1f4f9;
+}
+
+.claim-modal form {
+  margin-top: 1rem;
+}
+
+.claim-modal__textarea {
+  resize: vertical;
+}
+
+.claim-modal__error {
+  margin-top: 0.5rem;
+  color: #b42318;
+}
+
+.claim-modal__actions {
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.style-admin-students-delete {
+  color: #b42318;
+}
+
+.style-admin-students-delete:hover {
+  border-color: #f3b7b2;
+  background: #fff5f4;
+}
+
+.claim-page__heading,
+.claim-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.claim-page__heading {
+  margin-bottom: 1.25rem;
+}
+
+.claim-page__heading p,
+.claim-card__meta {
+  color: var(--muted, #667085);
+}
+
+.claim-filters,
+.claim-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.claim-filters > *,
+.claim-actions > label {
+  flex: 1 1 14rem;
+}
+
+.claim-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.my-claims-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+}
+
+.my-claims-list > .style-EmptyState-1 {
+  grid-column: 1 / -1;
+}
+
+.claim-empty-message {
+  padding: 1rem 0;
+  color: var(--muted, #667085);
+  text-align: center;
+}
+
+.claim-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.my-claim-card {
+  grid-template-columns: minmax(7rem, 8.5rem) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.my-claim-card__photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.875rem;
+  background: #f1f4f9;
+}
+
+.my-claim-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-claim-card__photo-empty {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  color: #63738a;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.my-claim-card__body {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.my-claim-card__body > .btn-ghost {
+  justify-self: start;
+}
+
+.claim-card h2 {
+  margin: 0;
+}
+
+.claim-card p {
+  margin: 0;
+}
+
+.claim-actions__note {
+  flex-basis: 100%;
+}
+
+.claim-actions__reject,
+.claim-page__error {
+  color: #b42318;
+}
+
+.claim-page__notice {
+  color: #067647;
+}
+
+@media (max-width: 640px) {
+  .claim-page__heading,
+  .claim-card__heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .my-claim-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-claim-card__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --brand: #13294b;
+  --brand-hover: #1d3c6b;
+  --text-primary: #162b49;
+  --text-muted: #63738a;
+  --border-subtle: #e2e8f1;
+  --surface-soft: #f5f8fc;
+  --shadow-card: 0 8px 24px rgb(19 41 75 / 0.06);
+  --shadow-card-hover: 0 14px 32px rgb(19 41 75 / 0.12);
+}
+
+body {
+  background: #f4f7fb;
+  color: var(--text-primary);
+}
+
+::selection {
+  background: rgb(49 96 157 / 0.2);
+  color: var(--brand);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(49 96 157 / 0.55);
+  outline-offset: 3px;
+}
+
+.card {
+  border-color: var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+a.card:hover,
+button.card:hover,
+.stat-card:hover {
+  border-color: #cbd7e8;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.btn,
+.btn-ghost {
+  min-height: 2.75rem;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.btn {
+  background: linear-gradient(135deg, #193c6d, #13294b);
+  box-shadow: 0 4px 10px rgb(19 41 75 / 0.16);
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #244d83, #1a365f);
+  box-shadow: 0 7px 16px rgb(19 41 75 / 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border-color: var(--border-subtle);
+}
+
+.btn-ghost:hover {
+  border-color: #cbd7e8;
+  background: #f7f9fc;
+}
+
+.inp,
+.style-parts-4 {
+  border-color: var(--border-subtle);
+  border-radius: 0.875rem;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.inp:focus,
+.style-parts-4:focus-within {
+  border-color: #5578a8;
+  box-shadow: 0 0 0 4px rgb(49 96 157 / 0.12);
+}
+
+.app-sidebar {
+  border-right-color: var(--border-subtle);
+  background: linear-gradient(180deg, #fff 0%, #fbfcfe 100%);
+  box-shadow: 8px 0 28px rgb(19 41 75 / 0.04);
+}
+
+.nav-link {
+  border-radius: 0.875rem;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-link:hover {
+  transform: translateX(2px);
+}
+
+.nav-link--active,
+.nav-link--active:hover {
+  background: linear-gradient(135deg, #1a3b69, #13294b);
+  box-shadow: 0 5px 12px rgb(19 41 75 / 0.16);
+}
+
+.style-AppShell-18 {
+  min-width: 0;
+  background: linear-gradient(180deg, #f8fafd 0%, #f3f6fb 100%);
+}
+
+.style-AppShell-19 {
+  position: sticky;
+  z-index: 15;
+  top: 0;
+  border-bottom-color: rgb(226 232 241 / 0.85);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 4px 18px rgb(19 41 75 / 0.035);
+  backdrop-filter: blur(14px);
+}
+
+.style-AppShell-27 {
+  min-width: 0;
+}
+
+.style-AuthLayout-3 {
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(216 228 245 / 0.55), transparent 34%),
+    #f4f7fb;
+}
+
+.style-AuthLayout-4 {
+  border: 1px solid rgb(226 232 241 / 0.9);
+  border-radius: 2rem;
+  box-shadow: 0 24px 70px rgb(19 41 75 / 0.12);
+}
+
+.style-AuthLayout-5 {
+  background:
+    radial-gradient(circle at 82% 16%, rgb(125 170 226 / 0.23), transparent 30%),
+    linear-gradient(145deg, #1b416f 0%, #13294b 58%, #0e203c 100%);
+}
+
+.style-AuthLayout-6 {
+  max-width: 25rem;
+  line-height: 1.2;
+}
+
+.style-AuthLayout-7 {
+  max-width: 27rem;
+  color: rgb(255 255 255 / 0.78);
+  line-height: 1.7;
+}
+
+.style-AuthLayout-9 {
+  min-width: 0;
+}
+
+.style-PageHeader-1 {
+  gap: 1.25rem;
+}
+
+.style-PageHeader-2 {
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.style-PageHeader-4,
+.style-StatCard-4,
+.style-PostCard-9 {
+  color: var(--text-muted);
+}
+
+.style-PostCard-1 {
+  overflow: hidden;
+}
+
+.style-PostCard-6 {
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.style-PostCard-6:hover {
+  color: #28558c;
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 640px) {
+  .style-AppShell-19 {
+    gap: 0.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .style-AppShell-21 {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .style-PageHeader-1 {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .style-PageHeader-5 {
+    flex-wrap: wrap;
+  }
+
+  .style-AuthLayout-4 {
+    border-radius: 1.25rem;
+  }
+
+  .style-AuthLayout-9 {
+    padding: clamp(1.25rem, 6vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.pcu-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pcu-brand__mark {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 3.25rem;
+  place-items: center;
+  padding: 0.2rem;
+  border: 1px solid rgb(226 232 241 / 0.9);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(19 41 75 / 0.1);
+}
+
+.pcu-brand__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pcu-brand__text {
+  min-width: 0;
+}
+
+.pcu-brand__title {
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.pcu-brand__subtitle {
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.style-AuthLayout-5 .pcu-brand__title {
+  color: #fff;
+}
+
+.style-AuthLayout-5 .pcu-brand__subtitle {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.app-sidebar--slim .style-AppShell-4 .pcu-brand {
+  justify-content: center;
+}
+
+.app-sidebar--slim .style-AppShell-7 {
+  justify-content: center;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .pcu-brand {
+    gap: 0.6rem;
+  }
+
+  .pcu-brand__mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-basis: 2.75rem;
+  }
+
+  .pcu-brand__title {
+    font-size: 0.9rem;
+  }
+}
+
+.claim-page__heading h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.claim-page__heading > div > p {
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+}
+
+.claim-filters {
+  padding: 0.75rem;
+  border-radius: 1.125rem;
+  background: rgb(255 255 255 / 0.8);
+}
+
+.claim-filters > .inp {
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+
+.admin-claim-card {
+  grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr) minmax(15rem, 18rem);
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.admin-claim-card--compact {
+  grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr);
+}
+
+.admin-claim-card__photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  align-self: start;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--surface-soft);
+}
+
+.admin-claim-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-claim-card__photo-empty {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.admin-claim-card__details {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.admin-claim-card .claim-card__heading {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-claim-card .claim-card__heading h2 {
+  min-width: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.admin-claim-card .claim-card__meta {
+  overflow-wrap: anywhere;
+}
+
+.admin-claim-card__evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.admin-claim-card__evidence p {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #e8edf4;
+  border-radius: 0.875rem;
+  background: var(--surface-soft);
+  overflow-wrap: anywhere;
+}
+
+.admin-claim-card__evidence b {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-claim-card__note {
+  padding: 0.75rem;
+  border-left: 3px solid #8da7c8;
+  border-radius: 0.5rem;
+  background: #f2f6fb;
+}
+
+.admin-claim-card__workflow {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e8edf4;
+  border-radius: 1rem;
+  background: #f8fafd;
+}
+
+.admin-claim-card__workflow > p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.admin-claim-card__workflow .claim-actions {
+  display: grid;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.admin-claim-card__workflow .claim-actions > label,
+.admin-claim-card__workflow .claim-actions > button {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-claim-card__workflow .claim-actions__reject {
+  border-color: #f1c8c4;
+  background: #fff;
+}
+
+.admin-claim-card__workflow .claim-actions__reject:hover {
+  background: #fff5f4;
+}
+
+@media (max-width: 1200px) {
+  .admin-claim-card,
+  .admin-claim-card--compact {
+    grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+  }
+
+  .admin-claim-card__workflow {
+    grid-column: 2;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-claim-card,
+  .admin-claim-card--compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .admin-claim-card__photo {
+    aspect-ratio: 16 / 9;
+  }
+
+  .admin-claim-card__evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-claim-card__workflow {
+    grid-column: auto;
+  }
+
+  .claim-page__heading {
+    align-items: flex-start;
+  }
+}
+
+.admin-post-card {
+  display: grid;
+  grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid #e6ebf2;
+  border-radius: 1.25rem;
+  background: #fff;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.admin-post-card:hover {
+  border-color: #ccd8e7;
+  box-shadow: 0 10px 28px rgb(19 41 75 / 0.07);
+  transform: translateY(-1px);
+}
+
+.admin-post-card > .style-PostCard-2,
+.admin-post-card > .style-PostCard-3 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+}
+
+.admin-post-card > .style-PostCard-3 {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f1f5fa, #e8eef6);
+}
+
+.admin-post-card .style-PostCard-4 {
+  min-width: 0;
+  gap: 0.65rem;
+}
+
+.admin-post-card .style-PostCard-5 {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-post-card .style-PostCard-6 {
+  min-width: 0;
+  flex: 1 1 15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.admin-post-card .style-PostCard-7 {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #eef3f9;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-post-card .style-PostCard-8 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.55;
+}
+
+.admin-post-card .style-PostCard-9 {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-post-card .style-admin-posts-7 {
+  padding-top: 0.7rem;
+  border-top: 1px solid #edf0f5;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-post-card .style-admin-posts-9 {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #e6ebf2;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #f8fafd, #f4f7fb);
+}
+
+.admin-post-card .style-admin-posts-9 > p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.admin-post-card .style-admin-posts-13 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  border: 1px dashed #cbd6e5;
+  border-radius: 0.85rem;
+  background: #fff;
+}
+
+.admin-post-card .style-admin-posts-13 > p {
+  flex: 1 1 100%;
+}
+
+.admin-post-card .style-admin-posts-14,
+.admin-post-card .style-admin-posts-17 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.admin-post-card .style-admin-posts-17 {
+  margin-top: 0.25rem;
+}
+
+.admin-post-card .style-admin-posts-23,
+.admin-post-card .style-admin-posts-24 {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #dce8df;
+  border-radius: 0.85rem;
+  background: #f3faf5;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .admin-post-card {
+    grid-template-columns: minmax(7rem, 8rem) minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-post-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  .admin-post-card > .style-PostCard-2,
+  .admin-post-card > .style-PostCard-3 {
+    aspect-ratio: 16 / 9;
+  }
+}
+
